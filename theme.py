@@ -1,0 +1,16 @@
+BG = "#33C42E"
+CARD_BG = "#55627C"
+TEXT = "#000000"
+MUTED_TEXT = "#00040C"
+
+NEEDS_COLOR = "#3A86FF"
+SAVINGS_COLOR = "#2EC4B6"
+WANTS_COLOR = "#FF9F1C"
+DANGER_COLOR = "#E63946"
+ACCENT_COLOR = "#000000"
+
+FONT_TITLE = ("Century Gothic", 22, "bold")
+FONT_HEADING = ("Century Gothic", 18, "bold")
+FONT_BODY = ("Calibri", 14)
+FONT_BODY_BOLD = ("Calibri", 14, "bold")
+FONT_SMALL = ("Calibri", 10)

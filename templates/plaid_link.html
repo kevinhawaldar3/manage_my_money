@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connect Your Bank - Manage My Money</title>
+    <script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"></script>
+</head>
+<body style="font-family: sans-serif; text-align:center; margin-top: 80px;">
+    <h2>Connect your bank account</h2>
+    <p>This lets Manage My Money import your purchases automatically.</p>
+    <button id="link-button" style="font-size:18px; padding:12px 24px; background:#5B4FE9; color:white; border:none; border-radius:8px; cursor:pointer;" disabled>
+        Loading...
+    </button>
+    <p id="status"></p>
+
+    <script>
+        const button = document.getElementById("link-button");
+        const status = document.getElementById("status");
+
+        fetch("/api/create_link_token")
+            .then(r => {
+                if (!r.ok) {
+                    return r.text().then(text => { throw new Error(`Server returned ${r.status}: ${text}`); });
+                }
+                return r.json();
+            })
+            .then(data => {
+                const handler = Plaid.create({
+                    token: data.link_token,
+                    onSuccess: (public_token, metadata) => {
+                        fetch("/api/exchange_token", {
+                            method: "POST",
+                            headers: {"Content-Type": "application/json"},
+                            body: JSON.stringify({public_token: public_token})
+                        }).then(() => {
+                            status.innerText = "Connected! You can close this tab and go back to the app.";
+                        });
+                    },
+                    onExit: (err, metadata) => {
+                        status.innerText = "Connection cancelled. You can close this tab.";
+                    }
+                });
+                button.disabled = false;
+                button.innerText = "Connect a bank account";
+                button.onclick = () => handler.open();
+            })
+            .catch(err => {
+                button.innerText = "Connection failed";
+                button.disabled = true;
+                status.style.color = "red";
+                status.innerText = "Could not start Plaid Link: " + err.message +
+                    " — check the terminal running main.py for the full error.";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>

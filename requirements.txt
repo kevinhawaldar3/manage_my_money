@@ -1,0 +1,7 @@
+plyer>=2.1.0
+plaid-python>=18.0.0
+python-dotenv>=1.0.0
+keyring>=24.0.0
+Flask>=3.0.0
+matplotlib>=3.8.0
+schedule>=1.2.0
